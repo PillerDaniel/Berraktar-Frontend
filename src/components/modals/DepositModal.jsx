@@ -11,7 +11,6 @@ import axiosInstance from '../../utils/axios';
 import { useAuth } from '../../contexts/AuthContext';
 import { WALLET_BALANCE_EVENT } from '../../utils/walletEvents';
 
-// Mounted only while the dialog is open, so every opening starts clean.
 const DepositDialog = ({ onClose }) => {
     const { showError, showSuccess } = useAuth();
     const { t, i18n } = useTranslation();

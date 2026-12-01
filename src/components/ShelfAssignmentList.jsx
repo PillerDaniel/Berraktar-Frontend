@@ -1,10 +1,8 @@
 import { Snowflake, Cube } from 'phosphor-react';
 import { useTranslation } from 'react-i18next';
 
-// Shelves have no label of their own, the first block of the id stands in.
 const shelfCode = (shelfId) => `#${shelfId.slice(0, 8)}`;
 
-// The shelves of a booking with the pallets on each, as warehouse staff see it.
 const ShelfAssignmentList = ({ shelves }) => {
     const { t } = useTranslation();
 

@@ -29,7 +29,6 @@ const EditWareHousePage = () => {
         address: '',
         active: true,
     });
-    // the overstay warehouse can never be opened for bookings
     const [overstay, setOverstay] = useState(false);
 
     useEffect(() => {

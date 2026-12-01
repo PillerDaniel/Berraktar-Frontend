@@ -10,12 +10,8 @@ import { useTranslation } from 'react-i18next';
 import axiosInstance from '../utils/axios';
 import { useAuth } from '../contexts/AuthContext';
 
-// Shelves have no label of their own, the first block of the id stands in.
 const shelfCode = (shelfId) => `#${shelfId.slice(0, 8)}`;
 
-// Warehouseman view, split in two: on the left the paid bookings waiting for
-// the goods (with the shelves the system assigned and a button to confirm),
-// on the right the bookings whose goods are already on the shelves.
 const InboundPage = () => {
     const { showError, showSuccess } = useAuth();
     const { t, i18n } = useTranslation();
@@ -63,7 +59,6 @@ const InboundPage = () => {
             const response = await axiosInstance.post(
                 `/booking/${bookingId}/store`
             );
-            // the booking moves over to the stored column
             setBookings((current) =>
                 current.map((booking) =>
                     booking.id === bookingId

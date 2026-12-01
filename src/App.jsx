@@ -3,15 +3,12 @@ import '../i18n';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-//context
 import { AuthProvider } from './contexts/AuthContext';
 
 import ProtectedRoute from './routes/ProtectedRoute';
 
-//components
 import Navbar from '../src/components/Navbar';
 
-//pages
 import Landing from '../src/pages/Landing';
 import NotFound from '../src/pages/NotFound';
 import Unauthorized from '../src/pages/Unauthorized';

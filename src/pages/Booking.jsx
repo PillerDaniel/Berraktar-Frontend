@@ -66,9 +66,7 @@ const Booking = () => {
 
     const [depositOpen, setDepositOpen] = useState(false);
 
-    // id of the booking whose receipt is open
     const [receiptBookingId, setReceiptBookingId] = useState(null);
-    // ids of the booking being edited / cancelled
     const [editBookingId, setEditBookingId] = useState(null);
     const [cancelBookingId, setCancelBookingId] = useState(null);
     const [cancelling, setCancelling] = useState(false);
@@ -81,8 +79,6 @@ const Booking = () => {
     const formatDate = (isoDate) =>
         new Date(`${isoDate}T00:00:00`).toLocaleDateString(locale);
 
-    // The API answers either { messageHu, messageEn } or express-validator's
-    // { errors: [{ msg: { messageHu, messageEn } }] }.
     const apiMessage = (error, fallbackKey) => {
         const data = error.response?.data;
         const source = data?.errors?.[0]?.msg ?? data;
@@ -119,7 +115,6 @@ const Booking = () => {
         fetchAll();
     }, []);
 
-    // the balance can be topped up from the user menu while this page is open
     useEffect(() => {
         const onBalanceChanged = (event) => setBalance(event.detail.balance);
 
@@ -135,13 +130,11 @@ const Booking = () => {
             [name]: name === 'pallets' ? value.replace(/\D/g, '') : value,
         };
 
-        // keep the end date after the start date
         if (name === 'startDate' && next.endDate && next.endDate <= value) {
             next.endDate = '';
         }
 
         setForm(next);
-        // the displayed price belongs to the previous input
         setQuote(null);
     };
 
@@ -175,7 +168,6 @@ const Booking = () => {
         setPaying(true);
 
         try {
-            // book the warehouse the quote was calculated for
             const response = await axiosInstance.post(
                 '/booking',
                 bookingPayload(quote.warehouse.id)
@@ -184,7 +176,6 @@ const Booking = () => {
             setQuote(null);
             setForm(emptyForm);
             await fetchBookings();
-            // show the receipt of the payment that was just made
             setReceiptBookingId(response.data.booking.id);
             showSuccess(
                 language,
@@ -193,7 +184,6 @@ const Booking = () => {
                     : response.data.messageEn) || t('booking.paySuccess')
             );
         } catch (error) {
-            // 409: the capacity was taken in the meantime, the quote is stale
             if (error.response?.status === 409) {
                 setQuote(null);
             }
@@ -227,7 +217,6 @@ const Booking = () => {
                 `/booking/${cancelBookingId}/cancel`
             );
             setBalance(response.data.balance);
-            // the freed capacity changes what a displayed quote is worth
             setQuote(null);
             await fetchBookings();
             showSuccess(
@@ -254,14 +243,10 @@ const Booking = () => {
 
     const formComplete = form.startDate && form.endDate && form.pallets;
 
-    // the end date of a running booking can be moved later
     const canEdit = (booking) =>
         booking.status === 'pending' || booking.status === 'stored';
-    // a stored booking cannot be cancelled any more
     const canCancel = (booking) => booking.status === 'pending';
 
-    // a booking can be cancelled only before its start date; the date at the
-    // moment of the click decides
     const openCancel = (booking) => {
         if (booking.startDate <= toIsoDate(new Date())) {
             showError(language, t('booking.cancel.tooLate'));

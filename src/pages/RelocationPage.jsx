@@ -20,8 +20,6 @@ const statusStyles = {
     stored: 'bg-green-100 text-green-800',
 };
 
-// Admin view: every active booking; all of its pallets can be moved to
-// another active warehouse, or to the overstay warehouse.
 const RelocationPage = () => {
     const { showError, showSuccess } = useAuth();
     const { t, i18n } = useTranslation();
@@ -31,7 +29,6 @@ const RelocationPage = () => {
     const [loading, setLoading] = useState(true);
     const [bookings, setBookings] = useState([]);
     const [warehouses, setWarehouses] = useState([]);
-    // chosen target warehouse per booking id
     const [targets, setTargets] = useState({});
     const [movingId, setMovingId] = useState(null);
 
@@ -60,7 +57,6 @@ const RelocationPage = () => {
                     axiosInstance.get('/warehouse'),
                     fetchBookings(),
                 ]);
-                // goods can go to an active warehouse or the overstay one
                 setWarehouses(
                     (warehouseRes.data?.warehouses ?? []).filter(
                         (warehouse) => warehouse.active || warehouse.overstay
@@ -93,7 +89,6 @@ const RelocationPage = () => {
                 `/booking/${bookingId}/relocate`,
                 { warehouseId }
             );
-            // reload to show the new shelves
             await fetchBookings();
             setTargets((current) => ({ ...current, [bookingId]: '' }));
             showSuccess(

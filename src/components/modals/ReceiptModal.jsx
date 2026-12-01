@@ -15,7 +15,6 @@ const invoiceStatusStyles = {
     refunded: 'bg-gray-200 text-gray-700',
 };
 
-// Receipt of one booking, built from the data GET /booking already returns.
 const ReceiptModal = ({ booking, buyerEmail, onClose }) => {
     const { t, i18n } = useTranslation();
     const locale = i18n.language?.startsWith('hu') ? 'hu-HU' : 'en-GB';
@@ -23,12 +22,9 @@ const ReceiptModal = ({ booking, buyerEmail, onClose }) => {
     if (!booking?.invoice) return null;
 
     const { invoice, warehouse } = booking;
-    // the first invoice pays for the booking, the later ones are extensions
-    // (positive) and shortenings (negative, money paid back)
     const invoices = booking.invoices ?? [invoice];
     const extensions = invoices.slice(1);
     const totalAmount = invoices.reduce((sum, item) => sum + item.amount, 0);
-    // a cancelled booking has every invoice refunded
     const overallStatus = invoices.every((item) => item.status === 'refunded')
         ? 'refunded'
         : invoice.status;
@@ -38,8 +34,6 @@ const ReceiptModal = ({ booking, buyerEmail, onClose }) => {
             new Date(`${booking.startDate}T00:00:00Z`)) /
             MS_PER_DAY
     );
-    // a booking has a single storage type, so the daily pallet price follows
-    // from the paid total and the whole period
     const pricePerPalletPerDay = totalAmount / (booking.totalPallets * days);
 
     const formatMoney = (amount) =>
@@ -140,8 +134,6 @@ const ReceiptModal = ({ booking, buyerEmail, onClose }) => {
                             {t('booking.palletCount', {
                                 count: booking.totalPallets,
                             })}
-                            {/* after an extension the first invoice no
-                                longer covers the whole period */}
                             {extensions.length === 0 && (
                                 <>
                                     {' '}

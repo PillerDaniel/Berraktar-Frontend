@@ -24,7 +24,6 @@ const WareHousesPage = () => {
                 setLoading(true);
                 const response = await axiosInstance.get('/warehouse');
                 setWarehouses(response.data.warehouses);
-                //console.log('Warehouses:', response.data.warehouses);
             } catch (error) {
                 language === 'hu'
                     ? showError(

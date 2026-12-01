@@ -7,7 +7,6 @@ import {
 import { Trash } from 'phosphor-react';
 import { useTranslation } from 'react-i18next';
 
-// Asks for confirmation before a booking is cancelled and refunded.
 const CancelBookingModal = ({ booking, cancelling, onClose, onConfirm }) => {
     const { t, i18n } = useTranslation();
     const locale = i18n.language?.startsWith('hu') ? 'hu-HU' : 'en-GB';

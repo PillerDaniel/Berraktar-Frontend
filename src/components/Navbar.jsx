@@ -36,7 +36,6 @@ const Navbar = () => {
         i18n.changeLanguage(lng);
     };
 
-    //Permissions
     const UserAccess = ['user', 'admin'];
     const WarehouseAccess = ['warehouseman', 'admin'];
     const AdminAccess = ['admin'];

@@ -15,9 +15,6 @@ const nextDay = (isoDate) => {
     return date.toISOString().slice(0, 10);
 };
 
-// Editing a booking = moving its end date. Later: the price difference is
-// paid from the wallet. Earlier (only before the booking starts): the
-// difference is refunded. The server calculates both.
 const ExtendBookingModal = ({ booking, balance, onClose, onExtended }) => {
     const { t, i18n } = useTranslation();
     const language = i18n.language?.startsWith('hu') ? 'hu' : 'en';
@@ -78,7 +75,6 @@ const ExtendBookingModal = ({ booking, balance, onClose, onExtended }) => {
             );
             onExtended(response.data);
         } catch (error) {
-            // 409: the shelves were taken in the meantime, the quote is stale
             if (error.response?.status === 409) {
                 setQuote(null);
             }
@@ -88,10 +84,8 @@ const ExtendBookingModal = ({ booking, balance, onClose, onExtended }) => {
         }
     };
 
-    // a booking that has not started yet can also be made shorter
     const canShorten =
         booking.startDate > new Date().toISOString().slice(0, 10);
-    // the server answers a shortening with negative days and amount
     const shortening = quote ? quote.amount < 0 : false;
     const missingAmount = quote && !shortening ? quote.amount - balance : 0;
 

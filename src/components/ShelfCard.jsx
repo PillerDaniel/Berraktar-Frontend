@@ -62,7 +62,6 @@ const ShelfCard = ({ shelf }) => {
                 >
                     {t(`shelf.status.${shelf.status}`, shelf.status)}
                 </span>
-                {/* same short code the inbound page shows to the warehouseman */}
                 <span
                     className="font-mono text-xs text-gray-300"
                     title={shelf.id}

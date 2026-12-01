@@ -7,8 +7,6 @@ import ShelfAssignmentList from '../components/ShelfAssignmentList';
 
 const toIsoDate = (date) => date.toISOString().slice(0, 10);
 
-// Warehouseman view: the stored goods. Taking them out closes the booking;
-// goods left after the end date cost an overstay fee, charged to the tenant.
 const OutboundPage = () => {
     const { showError, showSuccess } = useAuth();
     const { t, i18n } = useTranslation();
@@ -58,7 +56,6 @@ const OutboundPage = () => {
             const response = await axiosInstance.post(
                 `/booking/${bookingId}/release`
             );
-            // a closed booking has left the warehouse
             setBookings((current) =>
                 current.filter((booking) => booking.id !== bookingId)
             );

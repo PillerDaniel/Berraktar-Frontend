@@ -41,7 +41,6 @@ const WareHousePage = () => {
     const [availabilityResult, setAvailabilityResult] = useState(null);
     const [freePallets, setFreePallets] = useState(null);
 
-    // a booking cannot start in the past, so neither can the search
     const today = new Date().toISOString().slice(0, 10);
 
     const totalCapacity =
@@ -123,7 +122,6 @@ const WareHousePage = () => {
             setAvailabilityResult(Boolean(response.data?.available));
             setFreePallets(response.data?.freePallets ?? null);
         } catch (error) {
-            // { messageHu, messageEn } or express-validator's { errors: [{ msg }] }
             const data = error.response?.data;
             const source = data?.errors?.[0]?.msg ?? data;
             language === 'hu'
